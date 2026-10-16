@@ -13,7 +13,9 @@ export const educationItems: EducationItem[] = [
       "Foundations of Data Science",
       "Data Analytics",
       "Machine Learning",
-      "Artificial Intelligence"
+      "Deep Learning",
+      "Generative AI",
+      "Retrieval-Augmented Generation (RAG)"
     ]
   },
   {

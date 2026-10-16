@@ -3,6 +3,7 @@ import { Container, SectionHeading, Card, Tag, Badge } from '@/components/ui';
 import { Microscope, BrainCircuit, CheckCircle2, Award, Trophy, BookOpen, Zap } from 'lucide-react';
 
 const researchInterests = [
+  "AI Security & LLM Agent Memory Safety",
   "Retrieval-Augmented Generation (RAG)",
   "Large Language Models (LLMs)",
   "Agentic AI & Multi-Agent Systems",
@@ -39,10 +40,10 @@ const researchHighlights = [
     description: "Secured 3rd Place at Neuro Robotics Hackathon 2026, IIT Jodhpur."
   },
   {
-    title: "M.Tech Research Focus",
-    category: "Academic Research",
+    title: "Memory Write-Gate: Defending LLM Agents Against Memory Poisoning",
+    category: "M.Tech Research (2026–Present)",
     icon: BookOpen,
-    description: "Exploring Generative AI, Retrieval-Augmented Generation (RAG), and Intelligent Information Retrieval Systems."
+    description: "Built a memory-poisoning attack (98.9% success, 89/90 trials) and a write-time defence that quarantines poisoned memories. Now designing a stronger Gate v2 after finding a bypass through the trusted user channel."
   }
 ];
 

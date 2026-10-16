@@ -9,8 +9,8 @@ export const contactData: ContactData = {
   institutionShort: 'IIT Jodhpur',
 
   // Contact channels
-  email: 'm25mac017@iitj.ac.in',
-  altEmail: 'akshay.gpt505@gmail.com',
+  email: 'akshay.gpt505@gmail.com',
+  altEmail: 'm25mac017@iitj.ac.in',
   github: 'https://github.com/aksugpt',
   githubHandle: 'aksugpt',
   linkedin: 'https://www.linkedin.com/in/akshay-gupta-a16201164/',
@@ -23,8 +23,8 @@ export const contactData: ContactData = {
   socials: [
     {
       platform: 'Email',
-      url: 'mailto:m25mac017@iitj.ac.in',
-      label: 'm25mac017@iitj.ac.in',
+      url: 'mailto:akshay.gpt505@gmail.com',
+      label: 'akshay.gpt505@gmail.com',
       iconName: 'Mail',
     },
     {

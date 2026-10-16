@@ -33,6 +33,8 @@ Interests:
 
 ## Projects
 
+- SujhavSewa: AI-Assisted Hospital Booking & Referral Platform
+- Memory Write-Gate: Defending LLM Agents Against Memory Poisoning (M.Tech research, ongoing)
 - Intelligent TA Assignment & Recommendation Platform (Ongoing)
 - RAG-Based Question Answering System (Learning Project)
 - Automated Drone/Device Immobilization System (Patent Work)
@@ -46,7 +48,7 @@ Interests:
 
 ## Live Portfolio
 
-Coming Soon
+https://www.akshaygupta.com.np/
 
 
 

@@ -42,7 +42,7 @@ export const achievementItems: AchievementItem[] = [
       "Vector Databases",
       "ChromaDB",
       "FAISS",
-      "LlamaIndex"
+      "Memory Poisoning Defence"
     ]
   }
 ];

@@ -1,12 +1,12 @@
 export const resumeData = {
-  summary: "Akshay Gupta is currently pursuing an M.Tech in Data and Computational Science at the Indian Institute of Technology (IIT) Jodhpur. His interests span Deep Learning, Generative AI, Retrieval-Augmented Generation (RAG), Large Language Models (LLMs), Agentic AI Systems, Machine Learning, Data Science, Wireless Security, Embedded Systems, and Full-Stack Development. He has contributed to patent-backed research, AI innovation challenges, and practical software engineering projects across web development and intelligent systems.",
+  summary: "Akshay Gupta is a software engineer with over two years of professional web development experience (PHP, SQL, JavaScript), currently pursuing an M.Tech in Data and Computational Science at the Indian Institute of Technology (IIT) Jodhpur. He builds full-stack, secure and fault-tolerant software, including the ~20,000-line SujhavSewa hospital booking platform, and researches the security of AI systems, with a focus on memory poisoning in LLM agents. His interests span Deep Learning, Generative AI, RAG, Agentic AI, Wireless Security and Full-Stack Development.",
   highlights: [
     "M.Tech, Data and Computational Science, IIT Jodhpur",
     "Published Patent Application (2025)",
     "3rd Place – Neuro Robotics Hackathon 2026",
-    "Deep Learning and Neural Networks",
-    "Research Focus: RAG, LLMs, Agentic AI, Generative AI",
-    "Full-Stack Development Experience",
+    "SujhavSewa: ~20,000-line AI-assisted hospital booking platform",
+    "Research: Memory Write-Gate, defending LLM agents against memory poisoning",
+    "2+ years of professional web development experience",
     "Wireless Security & Embedded Systems Research"
   ],
   experience: [
@@ -22,9 +22,9 @@ export const resumeData = {
     }
   ],
   skills: {
-    languages: ["Python", "R", "JavaScript", "PHP"],
-    ai: ["Deep Learning", "Machine Learning", "TensorFlow", "Scikit-Learn", "Hugging Face", "LangChain", "LangGraph", "LlamaIndex", "ChromaDB", "FAISS"],
-    web: ["React", "Node.js", "HTML", "CSS", "Bootstrap"],
-    tools: ["Git", "VS Code", "AWS", "Canva", "Figma"]
+    languages: ["Python", "JavaScript", "SQL", "PHP", "Java"],
+    ai: ["Deep Learning", "Machine Learning", "Generative AI", "RAG", "Prompt Engineering", "PyTorch", "TensorFlow", "Scikit-Learn", "Hugging Face", "LangChain", "LangGraph", "ChromaDB", "FAISS"],
+    web: ["React", "Spring Boot", "FastAPI", "Flask", "HTML", "CSS", "Bootstrap", "Tailwind CSS"],
+    tools: ["Git", "Docker", "PostgreSQL", "VS Code", "Canva", "Figma"]
   }
 };
