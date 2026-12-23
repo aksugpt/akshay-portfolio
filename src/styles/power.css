@@ -1,0 +1,70 @@
+.stage .motion-toggle {
+  position:absolute;
+  right:var(--edge);
+  top:50.5%;
+  transform:translateY(-50%);
+  min-width:44px;
+  background:var(--paper);
+  border-color:#b8b8b5;
+}
+.stage .motion-toggle span {display:none}
+.stage .motion-toggle:is(:hover,:focus-visible) {background:var(--ink);color:white}
+.power {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  color:var(--ink);
+  --cycle:2.6s;
+  --phase:-.7s;
+}
+.power :is(.feed,.powered,.chip-glow) {display:none}
+.chip-glow {filter:drop-shadow(0 0 1.5px #c32d00) drop-shadow(0 0 4px #ff5800) drop-shadow(0 0 8px #ff9b00)}
+.feed + .feed {--phase:-.45s}
+.current {stroke-dasharray:.265 .105 .065 .94}
+.current-halo {stroke:#ff4e00;stroke-width:38;filter:blur(12px)}
+.current-line {stroke:#ff7b00;stroke-width:19}
+.current-hot {stroke:#fffbd4;stroke-width:8}
+.socket,.traces {stroke:#ffed9a;filter:drop-shadow(0 0 7px #ff5800) drop-shadow(0 0 3px #ff8100)}
+.socket {stroke-width:10}
+.traces {stroke-width:5;stroke-dasharray:.46 1.4}
+.powered {filter:drop-shadow(0 0 9px #ff6500)}
+@media (prefers-reduced-motion:no-preference) {
+  .module.in-view .power :is(.feed,.powered,.chip-glow) {display:inline}
+  .current {animation:wire-current var(--cycle) linear var(--phase) infinite}
+  .socket {animation:connector-light var(--cycle) ease-in-out var(--phase) infinite}
+  .traces path {animation:board-current var(--cycle) linear var(--phase) infinite}
+  .powered {animation:chip-charge var(--cycle) ease-in-out var(--phase) infinite}
+  .chip-glow {animation:logo-charge var(--cycle) ease-in-out var(--phase) infinite}
+}
+main[data-paused="true"] .power * {animation-play-state:paused}
+@media (max-width:700px), (max-aspect-ratio:4/5) and (max-width:1000px) {
+  .stage .motion-toggle {right:2%;top:56.5%}
+}
+
+/* Two 1.375-length dash patterns per cycle keep the current seamless. */
+@keyframes wire-current {
+  from {stroke-dashoffset:.44}
+  to {stroke-dashoffset:-2.31}
+}
+@keyframes connector-light {
+  0%,100% {opacity:.52}
+  13%,29%,63%,79% {opacity:.1}
+  86%,97% {opacity:.68}
+  36%,47% {opacity:1}
+}
+@keyframes board-current {
+  0%,35% {stroke-dashoffset:.5}
+  64%,100% {stroke-dashoffset:-1.07}
+}
+@keyframes chip-charge {
+  0%,43%,100% {opacity:.06}
+  57% {opacity:.56}
+  68%,73% {opacity:1}
+  87% {opacity:.38}
+}
+@keyframes logo-charge {
+  0%,56%,98%,100% {opacity:0}
+  68%,78% {opacity:1}
+  88% {opacity:.54}
+}

@@ -1,0 +1,139 @@
+.contact {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--line);
+  background:var(--bright);
+}
+.contact-intro {
+  position:relative;
+  overflow:hidden;
+  padding:5vw var(--edge) 0;
+  border-right:1px solid var(--line);
+  background-color:var(--paper);
+  background-image:linear-gradient(#2323240b 1px,transparent 1px),linear-gradient(90deg,#2323240b 1px,transparent 1px);
+  background-size:clamp(36px,3.7vw,90px) clamp(36px,3.7vw,90px);
+}
+.contact h2 {
+  margin:2.2vw 0 1.45vw;
+  font-size:5.5vw;
+  white-space:nowrap;
+}
+.contact h2::after {
+  content:"";
+  display:inline-block;
+  width:.14em;
+  height:.14em;
+  margin-left:.06em;
+  background:var(--orange);
+}
+.contact-intro p {font-size:clamp(16px,1.42vw,30px);max-width:41ch}
+.flight {
+  width:calc(100% + 2 * var(--edge));
+  margin:1vw 0 1.4vw calc(-1 * var(--edge));
+  position:relative;
+  aspect-ratio:600/210;
+}
+.flight svg {width:100%;stroke:var(--ink);stroke-width:1.65;stroke-dasharray:7 6}
+.flight img {
+  width:39%;
+  position:absolute;
+  right:7%;
+  top:3%;
+  filter:drop-shadow(0 16px 10px #5628072b);
+}
+.contact-options {
+  align-self:center;
+  padding:4vw var(--edge);
+  font:700 clamp(17px,1.7vw,42px)/1.3 var(--display);
+  letter-spacing:-.035em;
+  min-width:0;
+}
+.contact-email,.contact-socials {
+  display:flex;
+  align-items:center;
+  position:relative;
+  border-top:1px solid var(--line);
+}
+.contact-options a {
+  display:flex;
+  align-items:center;
+  gap:1.05em;
+  min-width:0;
+  flex:1;
+  padding:1.45em 0;
+}
+.contact-email .mono {display:block;margin-bottom:.45em}
+.contact-logo {width:1.6em;height:1.6em;flex:none}
+.contact-email button {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  margin-right:-10px;
+  flex:none;
+}
+.contact-email button svg {width:clamp(18px,1.4vw,28px);height:auto}
+.contact-options a:is(:hover,:focus-visible) .contact-logo {color:var(--orange)}
+.contact-email button:is(:hover,:focus-visible) {background:var(--ink);color:white}
+.copy-notice:not(:empty) {
+  position:absolute;
+  right:0;
+  bottom:0;
+  background:var(--ink);
+  color:white;
+  font:500 12px/1.4 "Space Grotesk Variable",sans-serif;
+  letter-spacing:0;
+  padding:4px 9px;
+}
+.contact-socials {border-bottom:1px solid var(--line)}
+.contact-socials a {gap:.75em;padding:1.6em 0;font-size:.9em}
+.contact-socials a:first-child {padding-right:1.2em;border-right:1px solid var(--line)}
+.contact-socials a:last-child {padding-left:1.2em}
+.contact-socials a svg:last-child {margin-left:auto;width:1.12em;height:auto}
+.contact-write {
+  margin-top:2.4vw;
+  background:var(--orange);
+  color:var(--ink);
+  padding:1.1em 1.4em;
+  width:100%;
+  font-size:clamp(15px,1.3vw,28px);
+  letter-spacing:-.025em;
+}
+.contact-write svg {width:1.3em;height:auto}
+.contact-write:is(:hover,:focus-visible) {background:var(--ink);color:white}
+@media (prefers-reduced-motion:no-preference) {
+  .contact.in-view .flight img {animation:glide 3.4s ease-in-out infinite}
+  .contact.in-view .flight path {animation:flight-trail 4.7s linear infinite}
+  .contact.in-view .contact-logo {animation:logo-wave 3.6s ease-in-out infinite}
+  .contact.in-view .contact-email:nth-child(2) .contact-logo {animation-delay:.24s}
+  .contact.in-view .contact-socials a:first-child .contact-logo {animation-delay:.48s}
+  .contact.in-view .contact-socials a:last-child .contact-logo {animation-delay:.72s}
+  .contact-logo,.contact-socials svg,.contact-write svg {transition:translate .25s ease,color .25s ease}
+  .contact-options a:is(:hover,:focus-visible) .contact-logo {translate:0 -3px}
+  .contact-socials a:is(:hover,:focus-visible) svg:last-child,
+  .contact-write:is(:hover,:focus-visible) svg {translate:3px -3px}
+}
+@keyframes glide {50% {transform:translate(5%,-6%) rotate(-4deg)}}
+@keyframes flight-trail {to {stroke-dashoffset:-104}}
+@media (max-width:800px) {
+  .contact {grid-template-columns:100%}
+  .contact-intro {padding-top:40px;border-right:0;border-bottom:1px solid var(--line)}
+  .contact h2 {margin:20px 0 12px;font-size:10.8vw}
+  .contact-intro p {max-width:48ch}
+  .flight {margin-top:8px;margin-bottom:4px;max-width:560px}
+  .contact-options {padding-block:10px 28px;font-size:clamp(15px,4.3vw,22px)}
+  .contact-email:first-child {border-top:none}
+  .contact-write {margin-top:24px}
+}
+@media (max-width:380px) {
+  .contact-options a {gap:.6em}
+  .contact-socials a:first-child {padding-right:.65em}
+  .contact-socials a:last-child {padding-left:.65em}
+  .contact-logo {width:1.35em;height:1.35em}
+  .contact-email a {font-size:4vw}
+}
+@media (min-width:801px) {
+  .contact {min-height:min(51vw,calc(100svh - var(--header) - 6vw - 16px))}
+  .contact-intro {display:flex;flex-direction:column;justify-content:center;padding-top:3.5vw}
+  .flight {margin-top:2.3vw}
+}

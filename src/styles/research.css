@@ -1,0 +1,141 @@
+.research {
+  padding:clamp(28px,2.5vw,70px) var(--edge) var(--edge);
+  border-bottom:1px solid var(--line);
+}
+.research-heading {
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  row-gap:1vw;
+  margin-bottom:2.1vw;
+}
+.research-heading h2 {grid-column:1/-1;font-size:clamp(42px,5.5vw,148px)}
+.research-heading h2 span {color:var(--orange)}
+.research-topics {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  border:1px solid #c6c6c3;
+  background:#c6c6c3;
+  gap:1px;
+}
+.research-topics button {
+  display:grid;
+  position:relative;
+  grid-template-rows:auto 1fr;
+  align-items:center;
+  justify-items:center;
+  padding:1vw .6vw 1.25vw;
+  background:var(--bright);
+  font:700 clamp(15px,1.34vw,34px)/1.14 var(--display);
+  letter-spacing:-.04em;
+}
+.research-topics button[aria-pressed=true] {
+  background:var(--ink);
+  color:var(--bright);
+  box-shadow:inset 0 -5px var(--orange);
+}
+.research-topics button[aria-pressed=false]:is(:hover,:focus-visible) {background:#ffede4}
+.research-topics .mono,.research-topics svg {position:absolute;top:1vw;left:1vw}
+.research-topics svg {left:auto;right:1vw;width:1.1em;height:auto}
+.research-topics [aria-pressed=true] :is(svg,.mono) {color:#ff723b}
+.research-topics [aria-pressed=true] svg {transform:rotate(45deg)}
+.research-topics img {
+  width:clamp(86px,9.5vw,250px);
+  max-width:78%;
+  margin:0 0 .65em;
+  filter:drop-shadow(0 8px 5px #23190726);
+}
+.topic-title {text-wrap:balance;max-width:96%}
+#research-detail {
+  display:grid;
+  grid-template-columns:46% 1fr;
+  min-height:21vw;
+  background:var(--bright);
+  border:1px solid var(--line);
+  border-top:none;
+}
+.research-copy {align-self:center;padding:clamp(24px,2.2vw,68px)}
+.research-copy h3 {margin:.5em 0 .45em;font-size:clamp(26px,2.55vw,68px);text-wrap:balance}
+.research-copy .tag::before {flex:none}
+.research-art {
+  display:grid;
+  place-items:center;
+  position:relative;
+  background-color:#232324;
+  background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);
+  background-size:clamp(25px,2.5vw,56px) clamp(25px,2.5vw,56px);
+  background-position:center;
+  padding:7%;
+}
+.research-art::before,.research-art::after {
+  content:"";
+  position:absolute;
+  inset:16px auto auto 16px;
+  width:12px;
+  height:12px;
+  border:solid var(--orange);
+  border-width:2px 0 0 2px;
+}
+.research-art::after {inset:auto 16px 16px auto;border-width:0 2px 2px 0}
+.research-art .flow-diagram {width:100%;height:auto}
+.research-art .flow-diagram>text {fill:var(--bright)}
+.research-art .flow-diagram>text[font-weight] {fill:var(--ink)}
+.research-art .sensor-drone {stroke:var(--bright)}
+@media (prefers-reduced-motion:no-preference) {
+  .research-topics img {animation:topic-drift 4.6s ease-in-out infinite;transition:scale .3s}
+  .research-topics button:nth-child(2) img {animation-delay:-1.2s}
+  .research-topics button:nth-child(3) img {animation-delay:-2.4s}
+  .research-topics button:nth-child(4) img {animation-delay:-3.6s}
+  .research-topics button:nth-child(5) img {animation-delay:-.6s}
+  .research-topics button:is(:hover,:focus-visible) img {scale:1.08}
+  .research-topics svg {transition:transform .35s}
+  .research-copy [aria-live]>div {animation:arrive .35s ease-out}
+}
+@keyframes topic-drift {
+  0%,100% {transform:translateY(2%) rotate(-1deg)}
+  50% {transform:translateY(-4%) rotate(2deg)}
+}
+@media (max-width:1000px) {
+  #research-detail {grid-template-columns:1fr 1fr}
+  .research-topics button {padding-block:18px}
+  .research-art {padding:5%}
+  .research-art .flow-diagram {font-size:14px}
+}
+@media (max-width:800px) {
+  .research {padding-top:20px}
+  .research-heading {row-gap:11px;margin-bottom:18px}
+  .research-heading h2 {font-size:7vw}
+  .research-topics button {font-size:14px;padding:22px 3px 14px}
+  .research-topics .mono,.research-topics svg {top:7px}
+  #research-detail {grid-template-columns:1fr}
+  .research-art {grid-row:1;padding:28px 4%}
+  .research-art .flow-diagram {max-width:490px}
+  .research-art::before {top:9px;left:9px}
+  .research-art::after {bottom:9px;right:9px}
+  .research-copy {padding:22px}
+  .research-copy p {max-width:none}
+}
+@media (max-width:600px) {
+  .research-heading h2 {font-size:10.6vw}
+  .research-topics {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .research-topics button {grid-column:span 2;font-size:clamp(12px,3.4vw,16px);padding:10px 3px}
+  .research-topics button:nth-child(n+4) {grid-column:span 3}
+  .research-topics .mono {display:none}
+  .research-topics svg {right:5px;top:5px}
+  .research-topics img {width:15vw;margin-bottom:6px}
+  .research-topics [aria-pressed=true] img {scale:1.04}
+  .research-copy {padding:18px 15px}
+  .research-copy .tag {font-size:10px;gap:7px}
+  .research-art {padding:26px 3%}
+}
+/* Follow one gate decision at a time without changing the selected topic. */
+@media (prefers-reduced-motion:no-preference) {
+  .research-art .decision {
+    animation:decision 7.5s linear infinite;
+  }
+  .research-art .decision rect {stroke:var(--orange);stroke-width:2}
+}
+@keyframes decision {
+  0%,30% {opacity:1}
+  33.333%,97% {opacity:0}
+}
